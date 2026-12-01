@@ -28,6 +28,12 @@ footer{text-align:center;max-width:520px;margin:24px auto 0;font:13px/1.6 Arial,
 .modal.show{display:flex}.paper{background:linear-gradient(160deg,#fffdf9,#fff0f5);border:2px solid #d8b276;border-radius:22px;padding:30px 23px 25px;max-width:440px;width:100%;text-align:center;box-shadow:0 20px 60px #17081155;position:relative}
 .paper:before{content:"";position:absolute;inset:7px;border:1px solid #efd2d9;border-radius:15px;pointer-events:none}
 .paper>*{position:relative}.paper .flourish{color:#bd6682;letter-spacing:5px}.paper h2{color:var(--rose);font-size:29px;margin:12px 0}.paper p{font:16px/1.7 Arial,sans-serif;white-space:pre-wrap;color:#684253;margin:0}
+ .paper{
+  max-height: calc(100vh - 36px);
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+ }
 .close{border:0;border-radius:24px;background:var(--rose);color:white;padding:12px 24px;font-size:14px;margin-top:20px;cursor:pointer}
 @media(max-width:430px){.grid{gap:8px}.door{min-height:98px;border-radius:14px}.num{font-size:29px}.small{font-size:9px;letter-spacing:.7px}}
 </style>
