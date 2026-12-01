@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7dce5">
+<title>Para mi reina 💗</title>
+<style>
+:root{--rose:#b84d70;--deep:#87344f;--pale:#fff4f7;--pink:#f5d3df;--gold:#c99b63;--green:#557b67}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:26px 14px 44px;color:#71364b;font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 0%,#fff 0,#fff2f6 43%,#f4d5e0 100%);overflow-x:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;opacity:.38;background-image:radial-gradient(#fff 1.5px,transparent 1.5px),radial-gradient(#fff 1px,transparent 1px);background-size:53px 53px,83px 83px;background-position:0 0,25px 30px}
+header{position:relative;text-align:center;max-width:720px;margin:0 auto 22px}
+.kicker{font:11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#a65a74}
+h1{font-size:clamp(37px,8vw,62px);line-height:1.05;color:var(--rose);margin:12px 0 8px;text-shadow:1px 2px #fff}
+.subtitle{font:15px/1.6 Arial,sans-serif;max-width:490px;margin:0 auto;color:#805365}
+.decor{font-size:24px;letter-spacing:8px;margin:12px 0}
+#status{display:inline-block;margin-top:13px;padding:9px 15px;border:1px solid #edc4d1;border-radius:30px;background:#fff9fb;font:12px Arial,sans-serif;color:#95516b}
+.grid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;max-width:650px;margin:0 auto}
+.door{position:relative;min-height:116px;border:1px solid #e9b9ca;border-radius:17px;background:linear-gradient(145deg,#fffafd,#f8dce6);box-shadow:0 7px 15px #9d49601c,inset 0 1px #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--deep);cursor:pointer;transition:transform .18s,box-shadow .18s;overflow:hidden}
+.door:before{content:"";position:absolute;inset:5px;border:1px solid #f0cbd6;border-radius:12px;pointer-events:none}
+.door:not(:disabled):hover{transform:translateY(-3px);box-shadow:0 10px 18px #9d49602c}
+.door:disabled{cursor:not-allowed;filter:saturate(.65);background:linear-gradient(145deg,#eee6e8,#e4d6dc);color:#8d7a82;border-color:#d8c5cc}
+.num{font:bold 34px Georgia,serif;z-index:1}.small{font:10px Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase;z-index:1}.heart{font-size:17px;color:#c45d7c;z-index:1}
+.door.special{background:linear-gradient(145deg,#f9e7c9,#f5d5a8);border-color:#d6ae76;color:#784b39}
+footer{text-align:center;max-width:520px;margin:24px auto 0;font:13px/1.6 Arial,sans-serif;color:#956075}
+.modal{position:fixed;inset:0;background:#3b1829bd;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
+.modal.show{display:flex}.paper{background:linear-gradient(160deg,#fffdf9,#fff0f5);border:2px solid #d8b276;border-radius:22px;padding:30px 23px 25px;max-width:440px;width:100%;text-align:center;box-shadow:0 20px 60px #17081155;position:relative}
+.paper:before{content:"";position:absolute;inset:7px;border:1px solid #efd2d9;border-radius:15px;pointer-events:none}
+.paper>*{position:relative}.paper .flourish{color:#bd6682;letter-spacing:5px}.paper h2{color:var(--rose);font-size:29px;margin:12px 0}.paper p{font:16px/1.7 Arial,sans-serif;white-space:pre-wrap;color:#684253;margin:0}
+.close{border:0;border-radius:24px;background:var(--rose);color:white;padding:12px 24px;font-size:14px;margin-top:20px;cursor:pointer}
+@media(max-width:430px){.grid{gap:8px}.door{min-height:98px;border-radius:14px}.num{font-size:29px}.small{font-size:9px;letter-spacing:.7px}}
+</style>
+</head>
+<body>
+<div class="snow"></div>
+<header>
+ <div class="kicker">Un diciembre lleno de amor</div>
+ <h1>Para mi reina 💗</h1>
+ <p class="subtitle">24 días, 24 sorpresitas y una razón más para recordarte lo muchísimo que te quiero. Abre una ventanita cada día hasta Navidad.</p>
+ <div class="decor">❄️ ♡ 🎀 ♡ ❄️</div>
+ <div id="status">La primera sorpresa se desbloquea el 1 de diciembre. ✨</div>
+</header>
+<main class="grid" id="grid" aria-label="Calendario de adviento"></main>
+<footer>Hecho especialmente para ti, mi reina.<br>Con todo mi cariño, hasta Navidad. 🎄</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="paper">
+  <div class="flourish">♡ ✧ ♡</div>
+  <h2 id="modalTitle"></h2>
+  <p id="message"></p>
+  <button class="close" id="close">Guardar en mi corazón 💗</button>
+ </div>
+</div>
+<script>
+const surprises = [
+"Quería empezar este calendario recordándote algo: eres una persona muy especial para mí y me hace feliz tenerte en mi vida. 💗",
+"Una de las cosas que más me gustan de ti es esa forma tan tuya de hacerme sonreír, incluso en los días normales.",
+"Vale por una cita planeada por mí. Tú solo tienes que venir y disfrutar. 🎀",
+"Hoy quiero recordar contigo este momento nuestro: [escribe aquí un recuerdo bonito].",
+"Gracias por cada detalle, cada risa y cada momento que compartimos. Puede que parezcan cosas pequeñas, pero para mí significan muchísimo.",
+"Una canción que me recuerda a ti: [escribe aquí la canción y, si quieres, pega su enlace]. 🎶",
+"Vale por un abrazo larguito la próxima vez que nos veamos. De esos que hacen que todo esté bien.",
+"Me encanta cuando nos reímos por cualquier bobada. Esos momentos también son de mis favoritos contigo.",
+"Una razón por la que te admiro: [escribe aquí algo que admires de ella].",
+"Un recuerdo que siempre voy a guardar con cariño: [escribe aquí].",
+"Si pudiera repetir un día contigo, elegiría [escribe aquí el día y por qué].",
+"Vale por escoger juntos una película y verla acompañados de algo rico. 🍿",
+"Quiero que nunca olvides lo valiosa que eres y lo orgulloso que estoy de ti por [escribe aquí].",
+"Gracias por hacer parte de mis días y por todos esos pequeños detalles que hacen bonita nuestra historia.",
+"Hoy te mando una dosis extra de amor: te quiero muchísimo, mi reina. 💗",
+"Esta casilla es para una foto nuestra que me encanta. [Agrega aquí un enlace a la foto o envíasela junto con este mensaje]. 📸",
+"Vale por una salida o un plan juntos, cuando podamos. Esta vez tú eliges el plan.",
+"Me haces feliz de maneras que a veces ni siquiera sé explicar. Solo quería que lo supieras.",
+"Una promesa para nosotros: seguir construyendo recuerdos bonitos, aprendiendo y cuidando lo que tenemos.",
+"Mi parte favorita de este año contigo fue [escribe aquí tu momento favorito].",
+"Hoy quiero agradecerte por [escribe aquí algo que ella haya hecho y que valores].",
+"Vale por un postre o antojito elegido por ti. ¡Se cumple! 🍓",
+"Ya casi llega Navidad. Ojalá sigamos llenando muchos diciembres de momentos bonitos juntos.",
+"¡Feliz Navidad, mi reina! 🎄❤️ Gracias por ser parte de mi vida. Mi deseo es que sigamos compartiendo risas, sueños y muchos momentos especiales. Te quiero muchísimo."
+];
+const now = new Date();
+const current = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const grid = document.getElementById('grid');
+const status = document.getElementById('status');
+const modal = document.getElementById('modal');
+function isUnlocked(day){
+ const unlock = new Date(2026, 11, day);
+ return current >= unlock;
+}
+for(let day=1;day<=24;day++){
+ const unlocked=isUnlocked(day);
+ const btn=document.createElement('button');
+ btn.type='button';btn.className='door'+(day===24?' special':'');btn.disabled=!unlocked;
+ btn.innerHTML=`<span class="num">${day}</span><span class="small">${unlocked?'Abrir sorpresa':'Bloqueado'}</span><span class="heart">${unlocked?'♥':'🔒'}</span>`;
+ btn.setAttribute('aria-label',`Día ${day}${unlocked?', abrir sorpresa':', bloqueado'}`);
+ btn.addEventListener('click',()=>{
+  document.getElementById('modalTitle').textContent=day===24?'¡Feliz Navidad, mi reina!':'Día '+day+' 💗';
+  document.getElementById('message').textContent=surprises[day-1];
+  modal.classList.add('show');
+ });
+ grid.appendChild(btn);
+}
+if(current < new Date(2026,11,1)){
+ status.textContent='La primera sorpresa se desbloquea el 1 de diciembre de 2026. ✨';
+}else if(current > new Date(2026,11,24)){
+ status.textContent='¡Llegamos a Navidad! Gracias por abrir estas 24 sorpresas. ❤️';
+}else{
+ status.textContent=`Ya puedes abrir las casillas del 1 al ${current.getDate()}. ¡Mañana hay otra sorpresa!`;
+}
+document.getElementById('close').addEventListener('click',()=>modal.classList.remove('show'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('show')});
+</script>
+</body>
+</html>
