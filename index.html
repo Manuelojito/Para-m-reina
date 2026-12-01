@@ -121,8 +121,7 @@ const grid = document.getElementById('grid');
 const status = document.getElementById('status');
 const modal = document.getElementById('modal');
 function isUnlocked(day){
- const unlock = new Date(2026, 11, day);
- return current >= unlock;
+  return true;
 }
 for(let day=1;day<=24;day++){
  const unlocked=isUnlocked(day);
