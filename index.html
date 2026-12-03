@@ -135,6 +135,10 @@ const now = new Date();
 const current = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 const grid = document.getElementById('grid');
 const status = document.getElementById('status');
+ const photos = {
+  4: "dia4.jpg",
+  6: "dia6.jpg"
+};
 const modal = document.getElementById('modal');
 function isUnlocked(day){
   const unlock = new Date(2026, 11, day);
@@ -146,11 +150,22 @@ for(let day=1;day<=24;day++){
  btn.type='button';btn.className='door'+(day===24?' special':'');btn.disabled=!unlocked;
  btn.innerHTML=`<span class="num">${day}</span><span class="small">${unlocked?'Abrir sorpresa':'Bloqueado'}</span><span class="heart">${unlocked?'♥':'🔒'}</span>`;
  btn.setAttribute('aria-label',`Día ${day}${unlocked?', abrir sorpresa':', bloqueado'}`);
- btn.addEventListener('click',()=>{
+btn.addEventListener('click',()=>{
   document.getElementById('modalTitle').textContent=day===24?'¡Feliz Navidad, mi reina!':'Día '+day+' 💗';
   document.getElementById('message').textContent=surprises[day-1];
+
+  const photo = document.getElementById('photo');
+
+  if (photos[day]) {
+    photo.src = photos[day];
+    photo.style.display = 'block';
+  } else {
+    photo.removeAttribute('src');
+    photo.style.display = 'none';
+  }
+
   modal.classList.add('show');
- });
+});
  grid.appendChild(btn);
 }
 if(current < new Date(2026,11,1)){
