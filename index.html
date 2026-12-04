@@ -175,9 +175,11 @@ btn.addEventListener('click',()=>{
   const photo = document.getElementById('photo');
 
   if (photos[day]) {
-    photo.src = photos[day];
-    photo.style.display = 'block';
-  } else {
+  photo.src = photos[day];
+  photo.style.display = 'block';
+  photo.style.objectFit = day === 24 ? 'contain' : 'cover';
+  photo.style.background = day === 24 ? '#fff' : 'transparent';
+} else {
     photo.removeAttribute('src');
     photo.style.display = 'none';
   }
