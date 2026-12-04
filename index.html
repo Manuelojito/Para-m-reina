@@ -169,7 +169,7 @@ for(let day=1;day<=24;day++){
  btn.innerHTML=`<span class="num">${day}</span><span class="small">${unlocked?'Abrir sorpresa':'Bloqueado'}</span><span class="heart">${unlocked?'♥':'🔒'}</span>`;
  btn.setAttribute('aria-label',`Día ${day}${unlocked?', abrir sorpresa':', bloqueado'}`);
 btn.addEventListener('click',()=>{
-  document.getElementById('modalTitle').textContent=day===24?'¡Feliz Navidad, mi reina!':'Día '+day+' 💗';
+  document.getElementById('modalTitle').textContent=day===24?'¡Feliz Navidad, mi reina!':'Día '+day+' 💜';
   document.getElementById('message').textContent=surprises[day-1];
 
   const photo = document.getElementById('photo');
@@ -191,7 +191,7 @@ btn.addEventListener('click',()=>{
 if(current < new Date(2026,11,1)){
  status.textContent='La primera sorpresa se desbloquea el 1 de diciembre de 2026. ✨';
 }else if(current > new Date(2026,11,24)){
- status.textContent='¡Llegamos a Navidad! Gracias por abrir estas 24 sorpresas. ❤️';
+ status.textContent='¡Llegamos a Navidad! Gracias por abrir estas 24 sorpresas. 💜';
 }else{
  status.textContent=`Ya puedes abrir las casillas del 1 al ${current.getDate()}. ¡Mañana hay otra sorpresa!`;
 }
